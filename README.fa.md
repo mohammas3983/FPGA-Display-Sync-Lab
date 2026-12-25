@@ -1,30 +1,74 @@
 <div dir="rtl">
 
 <div align="center">
-  <img src="docs/banner.svg" alt="VGA / Display Sync Timing Generator" width="100%" />
+  <img src="docs/banner.svg" alt="ماژول سنکرون‌ساز تصویر VGA روی FPGA" width="100%" />
   <br/><br/>
-  [![License](https://img.shields.io/badge/License-MIT-6366F1?style=for-the-badge)](LICENSE)
-  <p><strong>فارسی</strong> | <a href="README.md">English Documentation</a></p>
+  [![Files](https://img.shields.io/badge/Files-4-34d399?style=for-the-badge)](#فهرست-کامل-فایل‌ها)
+  [![HDL](https://img.shields.io/badge/HDL-1-a78bfa?style=for-the-badge)](#مرجع-ماژول‌های-rtl)
+  [![License](https://img.shields.io/badge/License-MIT-6366f1?style=for-the-badge)](LICENSE)
+  <p><strong>فارسی</strong> | <a href="README.md">English Documentation (مستندات کامل)</a></p>
+
 </div>
 
 ---
 
-## مشخصات زمان‌بندی (`disp_sync.v`)
+## معرفی جامع پروژه
 
-| محور | ناحیه فعال | Front Porch | Sync | Back Porch | کل | قطبیت |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **افقی** | `640` | `16` | `96` | `48` | **`800`** | Active-Low |
-| **عمودی** | `480` | `11` | `2` | `31` | **`525`** | Active-Low |
+ماژول مستقل تولید زمان‌بندی استاندارد `640×480 @ 60 Hz` (`800×525`) با سیگنال‌های `hsync`، `vsync`، `video_on` و محافظ `LOCKED`.
 
-## رابط ماژول `VGA_Sync`
-- ورودی‌ها: `clk` (کلاک پیکسل)، `LOCKED` (قفل PLL)
-- خروجی‌ها: `video_on`، `hsync`، `vsync` و `RGB[23:0]`
-
+تمام جداول ماژول‌ها، پورت‌ها، پارامترها، قیدهای `.xdc`، آمار فایل‌های `.coe/.mem` و هش‌های SHA-256 **مستقیماً از سورس واقعی داخل مخزن استخراج شده‌اند**.
 
 ---
 
-<div align="center">
-  <strong>محمدصادق قاسمی</strong> — دانشگاه صنعتی اصفهان | گیت‌هاب: <a href="https://github.com/mohammas3983">@mohammas3983</a>
-</div>
+## آمار و ساختار مخزن
 
+| شاخص | مقدار |
+| --- | :---: |
+| **کل فایل‌های تمیز** | `4` |
+| **فایل‌های Verilog / SystemVerilog** | `1` |
+| **فایل‌های VHDL** | `0` |
+| **فایل‌های قید XDC** | `0` |
+| **فایل‌های حافظه/ضریب (`.coe/.mem`)** | `0` |
+| **اسکریپت‌های Python / TCL / MATLAB** | `0` |
+| **گزارش‌های PDF** | `0` |
+| **مجموع خطوط کد (HDL + اسکریپت)** | `106` |
+| **حجم کل مخزن** | `6.6 KB` |
+
+---
+
+## مرجع ماژول‌های RTL
+
+### 1. ماژول `VGA_Sync` — [`sources_1/new/disp_sync.v`](sources_1/new/disp_sync.v) (`106` خط | SHA-256: `2b6a206a`)
+
+| جهت | نوع | عرض | سیگنال |
+| :---: | :---: | :---: | --- |
+| `input` | `wire` | `1-bit` | `clk` |
+| `input` | `wire` | `1-bit` | `LOCKED` |
+| `output` | `wire` | `1-bit` | `video_on` |
+| `output` | `wire` | `1-bit` | `hsync` |
+| `output` | `wire` | `1-bit` | `vsync` |
+| `output` | `reg` | `[23:0]` | `RGB` |
+
+---
+
+## فهرست کامل فایل‌ها
+
+| # | مسیر فایل | نوع | حجم | SHA-256 |
+| :---: | --- | :---: | :---: | :---: |
+| 1 | [`.gitignore`](.gitignore) | `—` | `0.5 KB` | `bad346e4` |
+| 2 | [`docs/banner.svg`](docs/banner.svg) | `.svg` | `2.1 KB` | `32cb8b4a` |
+| 3 | [`LICENSE`](LICENSE) | `—` | `1.1 KB` | `866df8cf` |
+| 4 | [`sources_1/new/disp_sync.v`](sources_1/new/disp_sync.v) | `.v` | `3.0 KB` | `2b6a206a` |
+
+---
+
+## راهنمای اجرا و عیب‌یابی
+
+- فایل‌های RTL و تست‌بنچ‌ها را در یک پروژه Vivado هدف قرار داده و `Behavioral Simulation` یا `Synthesis → Implementation → Bitstream` را اجرا کنید.
+- هشدار `ZPS7-1` در طراحی‌های تمام-PL روی Zynq-7000 طبیعی است و مانع پروگرم کردن از طریق JTAG نیست.
+- تمام پوشه‌های بیلد سنگین Vivado و `ipshared/` توسط `.gitignore` حذف شده‌اند.
+
+---
+
+<div align="center"><strong>محمدصادق قاسمی</strong> — دانشگاه صنعتی اصفهان | گیت‌هاب: <a href="https://github.com/mohammas3983">@mohammas3983</a> | لایسنس MIT</div>
 </div>
